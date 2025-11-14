@@ -22,10 +22,10 @@ import java.util.List;
  * L'utilisateur peut sélectionner un défi pour commencer à jouer.
  * </p>
  */
-public class defisVue {
+public class DefisVue {
     private Scene scene; // scène principale de la vue
-    AppManager appManager; // référence au gestionnaire principal de l'application
-    int etape; // numéro de l'étape sélectionnée
+    private AppManager appManager; // référence au gestionnaire principal de l'application
+    private int etape; // numéro de l'étape sélectionnée
 
     /**
      * Constructeur de la vue.
@@ -33,7 +33,7 @@ public class defisVue {
      * @param appManager référence au gestionnaire principal
      * @param etape numéro de l'étape pour laquelle afficher les défis
      */
-    public defisVue(AppManager appManager, int etape) {
+    public DefisVue(AppManager appManager, int etape) {
         this.appManager = appManager;
         this.etape = etape;
         creerInterface();
@@ -45,15 +45,15 @@ public class defisVue {
     public void creerInterface() {
         // Vérifier que le mode de jeu est bien défini
         if (appManager.getModeDeJeu() == null) {
-            System.err.println("Erreur : Le mode de jeu n'est pas défini !");
+            VueLogger.error("Erreur : Le mode de jeu n'est pas défini !");
             return;
         }
-        
+
         // récupération de la liste des défis pour l'étape
         List<Defi> defis = appManager.getModeDeJeu().getEtape(etape).getDefis();
-        
+
         if (defis == null || defis.isEmpty()) {
-            System.err.println("Erreur : Aucun défi trouvé pour l'étape " + etape);
+            VueLogger.error("Erreur : Aucun défi trouvé pour l'étape " + etape);
             return;
         }
 
@@ -64,14 +64,13 @@ public class defisVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            // Si l'image ne charge pas, utiliser une couleur de fond marine
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // affichage du nom du joueur actuel
@@ -90,7 +89,7 @@ public class defisVue {
         for (int i = 0; i < defis.size(); i++) {
             final Defi defi = defis.get(i); // Variable finale pour la lambda
             String texteBouton = defi.getNomDifficulte() + " - " + (defi.estReussi().equals("Réussi") ? "✓" : "✗");
-            Button defiButton = creerBoutonDefi(texteBouton, 250, 60);
+            Button defiButton = StyleHelper.creerBoutonPrincipal(texteBouton, 250, 60);
             
             // lance le labyrinthe du défi sélectionné
             defiButton.setOnAction(e -> {
@@ -108,25 +107,24 @@ public class defisVue {
                         
                         // Réinitialiser les observateurs du labyrinthe
                         labyrinthe.reinitialiserObservateurs();
-                        
-                        System.out.println("Lancement du défi : " + defi.getNomDifficulte());
-                        System.out.println("Labyrinthe : " + labyrinthe.getLargeur() + "x" + labyrinthe.getHauteur());
-                        System.out.println("Étape : " + labyrinthe.getEtapeActuelle());
-                        
+
+                        VueLogger.info("Lancement du défi : " + defi.getNomDifficulte());
+                        VueLogger.info("Labyrinthe : " + labyrinthe.getLargeur() + "x" + labyrinthe.getHauteur());
+                        VueLogger.info("Étape : " + labyrinthe.getEtapeActuelle());
+
                         appManager.afficherJeu(labyrinthe);
                     } else {
-                        System.err.println("Erreur : Le labyrinthe du défi est null !");
+                        VueLogger.error("Erreur : Le labyrinthe du défi est null !");
                     }
                 } catch (Exception ex) {
-                    System.err.println("Erreur lors du lancement du défi : " + ex.getMessage());
-                    ex.printStackTrace();
+                    VueLogger.error("Erreur lors du lancement du défi", ex);
                 }
             });
             root.getChildren().add(defiButton);
         }
 
         // bouton pour revenir au menu précédent
-        Button backButton = creerBoutonDefi("Retour au menu précédent", 250, 50);
+        Button backButton = StyleHelper.creerBoutonPrincipal("Retour au menu précédent", 250, 50);
         backButton.setOnAction(e -> {
             retourAuMenuPrecedent();
         });
@@ -134,48 +132,6 @@ public class defisVue {
 
         // création de la scène avec les dimensions de l'application
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
-    }
-
-    /**
-     * Crée un bouton stylisé Bob l'Éponge.
-     */
-    private Button creerBoutonDefi(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        );
-
-        bouton.setOnMouseEntered(e -> bouton.setStyle(
-                "-fx-background-color: #FFA500; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FF8C00; " +
-                        "-fx-border-width: 3px;"
-        ));
-
-        bouton.setOnMouseExited(e -> bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        ));
-
-        return bouton;
     }
 
     /**

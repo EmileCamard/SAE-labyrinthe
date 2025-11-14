@@ -5,14 +5,13 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * gestionnaire principal de l'application qui gere la navigation entre les differentes vues
  */
-public class AppManager extends Application implements Serializable {
+public class AppManager extends Application {
     private Stage primaryStage;
     private Joueur joueurActuel = new Joueur("invité", 0, 0);
     private List<Joueur> joueurs;
@@ -92,7 +91,7 @@ public class AppManager extends Application implements Serializable {
 
     //Afficher les defis d'une etapes
     public void afficherDefi(int etape) {
-        defisVue defisVue = new defisVue(this, etape);
+        DefisVue defisVue = new DefisVue(this, etape);
         changerScene(defisVue.getScene());
     }
     

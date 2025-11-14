@@ -43,13 +43,13 @@ public class SelectionModeVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // titre
@@ -64,24 +64,24 @@ public class SelectionModeVue {
 
         // Mode Libre
         VBox modeLibreContainer = creerModeContainer("Mode libre", "Jouez avec vos propres paramètres");
-        Button modeLibreButton = creerBouton("Mode libre", 200, 60);
+        Button modeLibreButton = StyleHelper.creerBoutonPrincipal("Mode libre", 200, 60);
         modeLibreButton.setOnAction(e -> appManager.afficherModeLibre());
         modeLibreContainer.getChildren().add(modeLibreButton);
 
         // Mode Progression
         VBox modeProgressionContainer = creerModeContainer("Mode progression", "Suivez une progression structurée");
-        Button modeProgressionButton = creerBouton("Mode progression", 200, 60);
+        Button modeProgressionButton = StyleHelper.creerBoutonPrincipal("Mode progression", 200, 60);
         modeProgressionButton.setOnAction(e -> appManager.afficherModeProgression());
         modeProgressionContainer.getChildren().add(modeProgressionButton);
 
         modesContainer.getChildren().addAll(modeLibreContainer, modeProgressionContainer);
 
         // --- BOUTON BOUTIQUE ---
-        Button boutiqueButton = creerBouton("Boutique", 200, 50);
+        Button boutiqueButton = StyleHelper.creerBoutonPrincipal("Boutique", 200, 50);
         boutiqueButton.setOnAction(e -> appManager.afficherMenuBoutique());
 
         // bouton retour
-        Button retourButton = creerBouton("Retour", 150, 40);
+        Button retourButton = StyleHelper.creerBoutonPrincipal("Retour", 150, 40);
         retourButton.setOnAction(e -> {
             if (appManager.getJoueurActuel() != null) {
                 appManager.afficherMenuPrincipalConnecte();
@@ -121,58 +121,6 @@ public class SelectionModeVue {
         container.getChildren().addAll(titreLabel, descLabel);
 
         return container;
-    }
-
-    /**
-     * Crée un bouton stylisé selon les maquettes avec effet de survol.
-     *
-     * @param texte le texte du bouton
-     * @param largeur la largeur du bouton
-     * @param hauteur la hauteur du bouton
-     * @return le bouton stylisé
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        );
-
-        // Effet de survol
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
-
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
-
-        return bouton;
     }
 
     /**

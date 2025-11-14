@@ -53,13 +53,13 @@ public class ModeLibreVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // Titre
@@ -73,8 +73,8 @@ public class ModeLibreVue {
 
         HBox typeContainer = new HBox(10);
         typeContainer.setAlignment(Pos.CENTER);
-        typeAleatoireButton = creerBoutonType("Aléatoire", 150);
-        typeParfaitButton = creerBoutonType("Parfait", 150);
+        typeAleatoireButton = StyleHelper.creerBoutonPrincipal("Aléatoire", 150, 50);
+        typeParfaitButton = StyleHelper.creerBoutonPrincipal("Parfait", 150, 50);
         typeContainer.getChildren().addAll(typeAleatoireButton, typeParfaitButton);
 
         typeAleatoireButton.setOnAction(e -> { setTypeLabyrinthe("aleatoire"); });
@@ -185,8 +185,8 @@ public class ModeLibreVue {
 
 
         // --- Boutons ---
-        Button jouerButton = creerBouton("Jouer", 200, 50);
-        Button quitterButton = creerBouton("Quitter", 200, 50);
+        Button jouerButton = StyleHelper.creerBoutonPrincipal("Jouer", 200, 50);
+        Button quitterButton = StyleHelper.creerBoutonPrincipal("Quitter", 200, 50);
 
         // Actions des boutons
         jouerButton.setOnAction(e -> {
@@ -199,7 +199,7 @@ public class ModeLibreVue {
                 lancerModeLibre(longueur, largeur, pourcentage, typeLabyrinthe, distanceMin);
 
             } catch (NumberFormatException ex) {
-                System.out.println("Veuillez entrer des nombres valides pour la taille et les paramètres spécifiques.");
+                VueLogger.warning("Veuillez entrer des nombres valides pour la taille et les paramètres spécifiques.");
             }
         });
         quitterButton.setOnAction(e -> appManager.afficherSelectionMode());
@@ -219,7 +219,7 @@ public class ModeLibreVue {
     public void lancerModeLibre(int longueur, int largeur, int pourcentage, String type, int distanceMin) {
         try {
             if (longueur < 5 || longueur > 50 || largeur < 5 || largeur > 50) {
-                System.out.println("La longueur et la largeur doivent être entre 5 et 50");
+                VueLogger.warning("La longueur et la largeur doivent être entre 5 et 50");
                 return;
             }
 
@@ -234,26 +234,8 @@ public class ModeLibreVue {
             appManager.afficherJeu(labyrinthe);
 
         } catch (NumberFormatException e) {
-            System.out.println("Veuillez entrer des nombres valides");
+            VueLogger.warning("Veuillez entrer des nombres valides");
         }
-    }
-    /**
-     * Crée un bouton stylisé pour le choix du type.
-     */
-    private Button creerBoutonType(String texte, double largeur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, 45);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 8px; " +
-                        "-fx-background-radius: 8px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 2px;"
-        );
-        return bouton;
     }
 
     /**
@@ -279,54 +261,6 @@ public class ModeLibreVue {
         }
     }
     // --- FIN MODIF ---
-
-
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 2px;"
-        );
-
-        // Effet de survol
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        return bouton;
-    }
 
     public Scene getScene() {
         return scene;

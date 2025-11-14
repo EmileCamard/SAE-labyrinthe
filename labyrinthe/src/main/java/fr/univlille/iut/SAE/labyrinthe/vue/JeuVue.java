@@ -70,9 +70,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // Charger l'image de Bob une seule fois
         try {
-            this.bobImage = new Image(getClass().getResourceAsStream("/images/bob.png"));
+            this.bobImage = new Image(getClass().getResourceAsStream(ResourcePaths.BOB));
         } catch (Exception e) {
-            System.err.println("Erreur lors du chargement de l'image de Bob : " + e.getMessage());
+            VueLogger.error("Erreur lors du chargement de l'image de Bob", e);
             this.bobImage = null;
         }
 
@@ -91,14 +91,13 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            // Si l'image ne charge pas, utiliser une couleur de fond marine
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // zone de jeu
@@ -155,7 +154,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
     public void deplacerEtMettreAJourStats(String direction) {
         directionActuelle = direction; // Mettre à jour la direction pour la rotation
-        System.out.println("Direction mise à jour : " + directionActuelle + " (rotation: " + getRotationPourDirection(directionActuelle) + "°)");
+        VueLogger.debug("Direction mise à jour : " + directionActuelle + " (rotation: " + getRotationPourDirection(directionActuelle) + "°)");
         controleur.seDeplacer(direction);
         coupsJoues++;
         labyrinthe.enelverCoupsRestants(1);
@@ -219,7 +218,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // entrée
         Coordonnee entree = labyrinthe.getEntree();
         try {
-            Image departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            Image departImage = new Image(getClass().getResourceAsStream(ResourcePaths.DEPART));
             ImageView departView = new ImageView(departImage);
             departView.setFitWidth(size);
             departView.setFitHeight(size);
@@ -234,7 +233,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         // sortie
         Coordonnee sortie = labyrinthe.getSortie();
         try {
-            Image arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+            Image arriveImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIVEE));
             ImageView arriveView = new ImageView(arriveImage);
             arriveView.setFitWidth(size);
             arriveView.setFitHeight(size);
@@ -280,9 +279,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             double y = positionJoueur.getX() * size;
             bobGroup.setLayoutX(x);
             bobGroup.setLayoutY(y);
-            
-            System.out.println("Dessin de Bob à (" + positionJoueur.getX() + "," + positionJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
-            
+
+            VueLogger.debug("Dessin de Bob à (" + positionJoueur.getX() + "," + positionJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
+
             canvas.getChildren().add(bobGroup);
         } else {
             // Fallback si l'image n'est pas chargée
@@ -333,7 +332,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // entrée
         try {
-            Image departImage = new Image(getClass().getResourceAsStream("/images/depart.png"));
+            Image departImage = new Image(getClass().getResourceAsStream(ResourcePaths.DEPART));
             ImageView departView = new ImageView(departImage);
             departView.setFitWidth(size);
             departView.setFitHeight(size);
@@ -347,7 +346,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
 
         // sortie
         try {
-            Image arriveImage = new Image(getClass().getResourceAsStream("/images/Arrive.jpg"));
+            Image arriveImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIVEE));
             ImageView arriveView = new ImageView(arriveImage);
             arriveView.setFitWidth(size);
             arriveView.setFitHeight(size);
@@ -392,9 +391,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             double y = posJoueur.getX() * size;
             bobGroup.setLayoutX(x);
             bobGroup.setLayoutY(y);
-            
-            System.out.println("Dessin de Bob (vision réduite) à (" + posJoueur.getX() + "," + posJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
-            
+
+            VueLogger.debug("Dessin de Bob (vision réduite) à (" + posJoueur.getX() + "," + posJoueur.getY() + ") direction=" + directionActuelle + " rotation=" + rotation);
+
             canvas.getChildren().add(bobGroup);
         } else {
             // Fallback si l'image n'est pas chargée
@@ -432,8 +431,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         statsVBox.setAlignment(Pos.CENTER_LEFT);
 
         scoreLabel = new Label("Score : " + score);
-        coupsJouesLabel = new Label("Nombres de coups joué : " + coupsJoues);
-        coupsRestantsLabel = new Label("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
+        coupsJouesLabel = new Label("Nombre de coups joués : " + coupsJoues);
+        coupsRestantsLabel = new Label("Nombre de coups restants : " + labyrinthe.getCoupsRestants());
         statsVBox.getChildren().addAll(scoreLabel, coupsJouesLabel, coupsRestantsLabel);
 
         VBox controlesContainer = creerControlesContainer();
@@ -447,7 +446,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         sauvegarderButton.setOnAction(e -> {
             if (!appManager.getJoueurActuel().getNom().equals("invité") && appManager.getModeDeJeu() instanceof ModeProgression) {
                 appManager.saveGame();
-                System.out.println("Partie sauvegardée !");
+                VueLogger.info("Partie sauvegardée !");
             } else {
                 erreurLabel.setText("Erreur, vous devez être connecté pour sauvegarder.");
                 erreurLabel.setTextFill(Color.RED);
@@ -564,8 +563,8 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
      */
     private void mettreAJourStats() {
         scoreLabel.setText("Score : " + score);
-        coupsJouesLabel.setText("Nombres de coups joué : " + coupsJoues);
-        coupsRestantsLabel.setText("Nombres de coups Restant : " + labyrinthe.getCoupsRestants());
+        coupsJouesLabel.setText("Nombre de coups joués : " + coupsJoues);
+        coupsRestantsLabel.setText("Nombre de coups restants : " + labyrinthe.getCoupsRestants());
     }
 
     /**
@@ -634,9 +633,9 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
             int argentGagne = pointsGagnes / 2;
             joueur.ajouterArgent(argentGagne);
 
-            System.out.println("Labyrinthe réussi !");
-            System.out.println("Score gagné : " + pointsGagnes);
-            System.out.println("Argent gagné : " + argentGagne);
+            VueLogger.info("Labyrinthe réussi !");
+            VueLogger.info("Score gagné : " + pointsGagnes);
+            VueLogger.info("Argent gagné : " + argentGagne);
 
             // Mise à jour des défis si en mode progression
             if (appManager.getModeDeJeu() instanceof ModeProgression) {
@@ -659,7 +658,7 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
         }
 
         // Dessiner le labyrinthe selon le mode et l'étape
-        System.out.println("Redessin du labyrinthe avec direction : " + directionActuelle);
+        VueLogger.debug("Redessin du labyrinthe avec direction : " + directionActuelle);
         if (appManager.getModeDeJeu() instanceof ModeProgression && labyrinthe.getEtapeActuelle() == 3) {
             dessinerGrilleAvecVisionReduite();
         } else {
@@ -719,10 +718,10 @@ public class JeuVue implements fr.univlille.iut.SAE.labyrinthe.modele.JeuObserva
                     if (utilise) {
                         // retire **l'article précis** de l'inventaire du joueur
                         joueur.getInventaire().remove(article);
-                        System.out.println("Vous avez utilisé : " + article.getNom());
+                        VueLogger.info("Vous avez utilisé : " + article.getNom());
                         articlesBox.getChildren().remove(articleBtn);
                     } else {
-                        System.out.println("Impossible d’utiliser cet article.");
+                        VueLogger.warning("Impossible d'utiliser cet article.");
                         articleBtn.setDisable(false);
                     }
                 });

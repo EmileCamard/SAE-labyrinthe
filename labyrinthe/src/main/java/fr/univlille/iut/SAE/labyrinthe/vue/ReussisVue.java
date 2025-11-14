@@ -43,13 +43,13 @@ public class ReussisVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         VBox container = new VBox(30);

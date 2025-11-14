@@ -38,13 +38,13 @@ public class MenuBoutiqueVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         Label titre = new Label("Boutique");
@@ -101,9 +101,9 @@ public class MenuBoutiqueVue {
                 boolean succes = joueur.acheterArticle(article);
                 if (succes) {
                     argentLabel.setText("Argent du joueur : " + joueur.getArgent() + " pièces");
-                    System.out.println("✅ Achat réussi : " + article.getNom());
+                    VueLogger.info("Achat réussi : " + article.getNom());
                 } else {
-                    System.out.println("❌ Pas assez d’argent pour acheter " + article.getNom());
+                    VueLogger.warning("Pas assez d'argent pour acheter " + article.getNom());
                 }
             });
 

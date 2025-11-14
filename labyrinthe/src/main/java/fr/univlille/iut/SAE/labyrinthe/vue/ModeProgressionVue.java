@@ -37,13 +37,13 @@ public class ModeProgressionVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // Titre
@@ -57,9 +57,9 @@ public class ModeProgressionVue {
         joueurLabel.setTextFill(Color.web("#8B4513")); // Marron
 
         // Boutons
-        Button chargerPartieButton = creerBouton("Charger une partie", 200, 50);
-        Button nouvellePartieButton = creerBouton("Nouvelle partie", 200, 50);
-        Button quitterButton = creerBouton("Retour", 200, 50);
+        Button chargerPartieButton = StyleHelper.creerBoutonPrincipal("Charger une partie", 200, 50);
+        Button nouvellePartieButton = StyleHelper.creerBoutonPrincipal("Nouvelle partie", 200, 50);
+        Button quitterButton = StyleHelper.creerBoutonPrincipal("Retour", 200, 50);
 
         // Actions des boutons
         chargerPartieButton.setOnAction(e -> appManager.afficherChargerPartie());
@@ -70,57 +70,6 @@ public class ModeProgressionVue {
         root.getChildren().addAll(joueurLabel, titre, chargerPartieButton, nouvellePartieButton, quitterButton);
 
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
-    }
-
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     * @param texte texte du bouton
-     * @param largeur largeur du bouton
-     * @param hauteur hauteur du bouton
-     * @return le bouton stylisé
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 2px;"
-        );
-
-        // Effet de survol
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        return bouton;
     }
 
     public Scene getScene() {

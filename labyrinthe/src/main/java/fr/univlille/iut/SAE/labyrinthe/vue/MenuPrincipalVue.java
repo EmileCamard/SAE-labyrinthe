@@ -39,13 +39,13 @@ public class MenuPrincipalVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // Label affichant le joueur actuel (même si c'est un invité)
@@ -60,9 +60,9 @@ public class MenuPrincipalVue {
         titre.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 2);"); // Ombre pour plus de relief
 
         // Boutons du menu
-        Button jouerButton = creerBouton("Jouer", 400, 50);
-        Button seConnecterButton = creerBouton("Se connecter / Créer nouveau profil", 400, 50);
-        Button quitterButton = creerBouton("Quitter", 400, 50);
+        Button jouerButton = StyleHelper.creerBoutonPrincipal("Jouer", 400, 50);
+        Button seConnecterButton = StyleHelper.creerBoutonPrincipal("Se connecter / Créer nouveau profil", 400, 50);
+        Button quitterButton = StyleHelper.creerBoutonPrincipal("Quitter", 400, 50);
 
         // Actions des boutons
         jouerButton.setOnAction(e -> appManager.afficherSelectionMode());
@@ -74,57 +74,6 @@ public class MenuPrincipalVue {
 
         // Créer la scène principale avec les dimensions de la fenêtre
         this.scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
-    }
-
-    /**
-     * Crée un bouton stylisé avec effet de survol.
-     * @param texte texte du bouton
-     * @param largeur largeur
-     * @param hauteur hauteur
-     * @return bouton stylisé
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 18px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        );
-
-        // Effet de survol : couleur orange vif
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 18px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
-
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 18px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 3px;"
-                )
-        );
-
-        return bouton;
     }
 
     public Scene getScene() {

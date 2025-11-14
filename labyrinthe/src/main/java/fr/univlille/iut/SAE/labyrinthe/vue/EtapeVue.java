@@ -41,13 +41,13 @@ public class EtapeVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // affichage du joueur actuel
@@ -63,9 +63,9 @@ public class EtapeVue {
         root.getChildren().add(titre);
 
         // boutons pour chaque étape
-        Button etape1Button = creerBouton("Étape 1", 250, 60);
-        Button etape2Button = creerBouton("Étape 2", 250, 60);
-        Button etape3Button = creerBouton("Étape 3", 250, 60);
+        Button etape1Button = StyleHelper.creerBoutonPrincipal("Étape 1", 250, 60);
+        Button etape2Button = StyleHelper.creerBoutonPrincipal("Étape 2", 250, 60);
+        Button etape3Button = StyleHelper.creerBoutonPrincipal("Étape 3", 250, 60);
 
         // actions au clic sur chaque bouton
         etape1Button.setOnAction(e -> { appManager.afficherDefi(1); });
@@ -73,7 +73,7 @@ public class EtapeVue {
         etape3Button.setOnAction(e -> { appManager.afficherDefi(3); });
 
         // bouton pour revenir au menu précédent
-        Button backButton = creerBouton("Retour au menu précédent", 250, 50);
+        Button backButton = StyleHelper.creerBoutonPrincipal("Retour au menu précédent", 250, 50);
         backButton.setOnAction(e -> { appManager.afficherModeProgression(); });
 
         // ajout des boutons au conteneur
@@ -83,48 +83,6 @@ public class EtapeVue {
 
         // création de la scène avec les dimensions de l'application
         scene = new Scene(root, appManager.getWindowWidth(), appManager.getWindowHeight());
-    }
-
-    /**
-     * Crée un bouton stylisé Bob l'Éponge.
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        );
-
-        bouton.setOnMouseEntered(e -> bouton.setStyle(
-                "-fx-background-color: #FFA500; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FF8C00; " +
-                        "-fx-border-width: 3px;"
-        ));
-
-        bouton.setOnMouseExited(e -> bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 3px;"
-        ));
-
-        return bouton;
     }
 
     public Scene getScene() {

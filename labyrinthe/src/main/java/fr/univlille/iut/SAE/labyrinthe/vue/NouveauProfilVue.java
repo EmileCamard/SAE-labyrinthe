@@ -50,13 +50,13 @@ public class NouveauProfilVue {
         
         // Charger l'image d'arrière-plan
         try {
-            Image bgImage = new Image(getClass().getResourceAsStream("/images/arriere-plan1.jpg"));
+            Image bgImage = new Image(getClass().getResourceAsStream(ResourcePaths.ARRIERE_PLAN));
             BackgroundSize bgSize = new BackgroundSize(BackgroundSize.AUTO, BackgroundSize.AUTO, false, false, false, true);
             BackgroundImage backgroundImage = new BackgroundImage(bgImage, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.CENTER, bgSize);
             root.setBackground(new Background(backgroundImage));
         } catch (Exception e) {
-            root.setStyle("-fx-background-color: #87CEEB;");
-            e.printStackTrace();
+            root.setStyle(StyleHelper.getStyleArrierePlanFallback());
+            VueLogger.error("Erreur lors du chargement de l'image d'arrière-plan", e);
         }
 
         // titre
@@ -93,8 +93,8 @@ public class NouveauProfilVue {
         saisieContainer.getChildren().addAll(nomLabel, nomField, erreurLabel);
 
         // boutons
-        Button creerButton = creerBouton("Créer le profil", 200, 50);
-        Button retourButton = creerBouton("Retour", 200, 50);
+        Button creerButton = StyleHelper.creerBoutonPrincipal("Créer le profil", 200, 50);
+        Button retourButton = StyleHelper.creerBoutonPrincipal("Retour", 200, 50);
 
         // actions des boutons
         creerButton.setOnAction(e -> creerProfil());
@@ -132,58 +132,6 @@ public class NouveauProfilVue {
 
         // Connecter le joueur
         appManager.connecterJoueur(nouveauJoueur);
-    }
-
-    /**
-     * Crée un bouton stylisé selon les maquettes.
-     *
-     * @param texte le texte du bouton
-     * @param largeur la largeur du bouton
-     * @param hauteur la hauteur du bouton
-     * @return le bouton stylisé
-     */
-    private Button creerBouton(String texte, double largeur, double hauteur) {
-        Button bouton = new Button(texte);
-        bouton.setPrefSize(largeur, hauteur);
-        bouton.setStyle(
-                "-fx-background-color: #FFD700; " +
-                        "-fx-text-fill: #8B4513; " +
-                        "-fx-font-size: 16px; " +
-                        "-fx-font-weight: bold; " +
-                        "-fx-border-radius: 10px; " +
-                        "-fx-background-radius: 10px; " +
-                        "-fx-border-color: #FFA500; " +
-                        "-fx-border-width: 2px;"
-        );
-
-        // Effet de survol
-        bouton.setOnMouseEntered(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFA500; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FF8C00; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        bouton.setOnMouseExited(e ->
-                bouton.setStyle(
-                        "-fx-background-color: #FFD700; " +
-                                "-fx-text-fill: #8B4513; " +
-                                "-fx-font-size: 16px; " +
-                                "-fx-font-weight: bold; " +
-                                "-fx-border-radius: 10px; " +
-                                "-fx-background-radius: 10px; " +
-                                "-fx-border-color: #FFA500; " +
-                                "-fx-border-width: 2px;"
-                )
-        );
-
-        return bouton;
     }
 
     /**
