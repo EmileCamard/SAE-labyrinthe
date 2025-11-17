@@ -19,9 +19,10 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Partie.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/PotionVitesse.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/SauvegardeManager.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/modele/Teleporteur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/AppManager.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChargerPartieVue.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ChoixModeVue.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/DefisVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/EtapeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuObservateur.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/JeuVue.java
@@ -30,12 +31,11 @@
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/MenuPrincipalVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeLibreVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ModeProgressionVue.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/NouveauJoueurVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/NouveauProfilVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ProfilDetailleVue.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ResourcePaths.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/ReussisVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionModeVue.java
 /Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/SelectionProfilsVue.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueLab.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueModeLibre.java
-/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/defisVue.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/StyleHelper.java
+/Users/alexmarescaux/Library/CloudStorage/OneDrive-Personal/BUT/Semestre3/SAE/labyrinthe/src/main/java/fr/univlille/iut/SAE/labyrinthe/vue/VueLogger.java
